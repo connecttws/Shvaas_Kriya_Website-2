@@ -132,17 +132,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             <div className="w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full overflow-hidden shrink-0 transition-transform duration-500 group-hover:scale-105 shadow-md border border-white/25 bg-[#1718DF] flex items-center justify-center">
               <img
                 src="/images/shvaas-logo.png"
-                alt="Shvaas Kriya Retreat Logo"
+                alt="Shvaas Kriya Healing Logo"
                 className="w-full h-full object-cover"
               />
             </div>
 
             <div className="flex flex-col min-w-0">
               <span className="font-sans text-[15px] sm:text-[17px] md:text-lg xl:text-xl font-bold tracking-tight sm:tracking-normal text-white group-hover:text-[#ffd875] transition-colors leading-tight truncate">
-                Shvaas Kriya Retreat
+                Shvaas Kriya Healing
               </span>
               <span className="text-[8.5px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.2em] text-[#86EFAC] uppercase -mt-0.5 font-sans font-semibold truncate">
-                Rishikesh & Online
+                Rishikesh, Pune &amp; Online
               </span>
             </div>
           </a>
@@ -282,11 +282,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             </a>
 
             <a
-              href="#retreats"
-              onClick={(e) => handleNavClick(e, '#retreats')}
+              href="#healing"
+              onClick={(e) => handleNavClick(e, '#healing')}
               className="hover:text-[#ffd875] transition-colors py-1.5"
             >
-              Retreats
+              Healing
             </a>
 
             <a
@@ -368,16 +368,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 shadow-md border border-white/25 bg-[#1718DF] flex items-center justify-center">
                   <img
                     src="/images/shvaas-logo.png"
-                    alt="Shvaas Kriya Retreat Logo"
+                    alt="Shvaas Kriya Healing Logo"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div>
                   <h3 className="font-sans text-base font-bold text-white leading-tight">
-                    Shvaas Kriya Retreat
+                    Shvaas Kriya Healing
                   </h3>
                   <p className="text-[10px] tracking-widest text-[#ffd875] uppercase font-sans font-medium">
-                    Rishikesh • Sacred Sanctuary
+                    Rishikesh &amp; Pune • Sacred Sanctuary
                   </p>
                 </div>
               </div>
@@ -588,11 +588,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                   </a>
 
                   <a
-                    href="#retreats"
-                    onClick={(e) => handleNavClick(e, '#retreats')}
+                    href="#healing"
+                    onClick={(e) => handleNavClick(e, '#healing')}
                     className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/5 transition text-xs font-semibold text-white/90 hover:text-white"
                   >
-                    <span>Retreats in Rishikesh</span>
+                    <span>Healing in Rishikesh &amp; Pune</span>
                     <ChevronRight className="w-3.5 h-3.5 text-white/30" />
                   </a>
 
@@ -639,11 +639,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             <div className="p-4 pb-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] border-t border-white/10 bg-[#0A0E2A] space-y-2.5 shrink-0">
               {/* Direct Phone / WhatsApp Button */}
               <a
-                href="tel:+917208936359"
+                href="tel:+919735953595"
                 className="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-xs flex items-center justify-center gap-2 transition"
               >
                 <Phone className="w-3.5 h-3.5 text-[#ffd875]" />
-                <span>Call Sanctuary: +91 72089 36359</span>
+                <span>Call Sanctuary: +91 97359 53595</span>
               </a>
 
               {/* Primary Book Session CTA */}
@@ -655,12 +655,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 className="w-full py-3.5 rounded-xl bg-[#ffd875] hover:bg-[#ffe399] active:scale-98 text-[#0E1338] font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all"
               >
                 <Calendar className="w-4 h-4 text-[#0E1338]" />
-                <span>Book Your Session / Retreat</span>
+                <span>Book Your Session / Healing</span>
               </button>
 
               <div className="flex items-center justify-center gap-1.5 text-[10px] text-white/60 text-center pt-1">
                 <MapPin className="w-3 h-3 text-[#ffd875]" />
-                <span>Tapovan, Rishikesh, Uttarakhand</span>
+                <span>Rishikesh, Pune &amp; Online Sanctuaries</span>
               </div>
             </div>
           </div>

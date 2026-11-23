@@ -16,16 +16,16 @@ const PILLARS: PillarItem[] = [
   {
     id: 'location',
     category: 'Location',
-    title: 'Rishikesh, UK',
-    subtitle: 'By Sacred Ganga River',
-    badge: 'Tapovan Sanctuary',
+    title: 'Rishikesh & Pune',
+    subtitle: 'Sanctuaries & Online',
+    badge: 'Sacred Sanctuary',
     iconType: 'location',
   },
   {
     id: 'offerings',
     category: 'Offerings',
     title: '5 Signature Paths',
-    subtitle: 'Sessions, TTC & Retreats',
+    subtitle: 'Sessions, TTC & Healing',
     badge: 'Curated Journeys',
     iconType: 'offerings',
   },
@@ -40,7 +40,7 @@ const PILLARS: PillarItem[] = [
   {
     id: 'ethos',
     category: 'Core Ethos',
-    title: 'Breathe · Listen',
+    title: 'Breathe. Release.',
     subtitle: 'Reconnect Inward',
     badge: 'Release & Restore',
     iconType: 'ethos',
@@ -56,7 +56,7 @@ const PILLARS: PillarItem[] = [
   {
     id: 'lineage',
     category: 'Ancient Roots',
-    title: 'Himalayan Lineage',
+    title: 'Shvaas Lineage',
     subtitle: 'Nada Brahma & Cymatics',
     badge: 'Vedic Science',
     iconType: 'lineage',

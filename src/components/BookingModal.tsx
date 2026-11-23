@@ -82,16 +82,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const handleWhatsAppDirect = () => {
     if (!confirmedBooking) return;
     const msg = encodeURIComponent(
-      `🙏 Namaste Shvaas Kriya Retreat! I would like to reserve a session:\n\n` +
+      `🙏 Namaste Shvaas Kriya Healing! I would like to reserve a session:\n\n` +
       `• Modality: ${selectedService.title}\n` +
       `• Name: ${confirmedBooking.clientName}\n` +
       `• Date: ${confirmedBooking.date}\n` +
       `• Time: ${confirmedBooking.timeSlot}\n` +
       `• Guests: ${confirmedBooking.guestCount}\n` +
-      `• Intention: ${confirmedBooking.specialIntention || 'General Wellness'}\n` +
-      `• Total: ${currency === 'INR' ? '₹' + totalPrice : '$' + totalPrice}`
+      `• Intention: ${confirmedBooking.specialIntention || 'General Wellness'}`
     );
-    window.open(`https://wa.me/917208936359?text=${msg}`, '_blank');
+    window.open(`https://wa.me/919735953595?text=${msg}`, '_blank');
   };
 
   return (
@@ -103,7 +102,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 shadow-sm border border-[#CCD6F7] bg-[#1718DF] flex items-center justify-center">
               <img
                 src="/images/shvaas-logo.png"
-                alt="Shvaas Kriya Retreat Logo"
+                alt="Shvaas Kriya Healing Logo"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -112,7 +111,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 Reserve Your Sacred Space
               </h3>
               <p className="text-xs sm:text-sm text-[#1E293B] font-semibold font-sans">
-                Rishikesh & Online Sanctuary • Breathe · Listen · Reconnect
+                Rishikesh, Pune &amp; Online Sanctuary • Breathe. Release. Reconnect
               </p>
             </div>
           </div>
@@ -140,7 +139,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   We Look Forward to Welcoming You
                 </h4>
                 <p className="text-xs sm:text-sm text-[#0E1338] font-medium max-w-md mx-auto mt-2 leading-relaxed">
-                  A confirmation summary has been registered for <strong className="text-[#0E1338] font-bold">{confirmedBooking.clientName}</strong>. To guarantee your session time slot with our team, connect directly with our Rishikesh desk below.
+                  A confirmation summary has been registered for <strong className="text-[#0E1338] font-bold">{confirmedBooking.clientName}</strong>. To guarantee your session time slot with our team, connect directly with our Rishikesh &amp; Pune desk below.
                 </p>
               </div>
 
@@ -150,16 +149,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <span className="font-bold text-[#0E1338] text-right">{selectedService.title}</span>
                 </div>
                 <div className="flex justify-between border-b border-[#edf2f7] pb-2">
-                  <span className="text-[#0E1338] font-semibold">Date & Time:</span>
+                  <span className="text-[#0E1338] font-semibold">Date &amp; Time:</span>
                   <span className="font-bold text-[#0E1338]">{confirmedBooking.date} • {confirmedBooking.timeSlot.split(' ')[0]} {confirmedBooking.timeSlot.split(' ')[1]}</span>
                 </div>
                 <div className="flex justify-between border-b border-[#edf2f7] pb-2">
                   <span className="text-[#0E1338] font-semibold">Participants:</span>
                   <span className="font-bold text-[#0E1338]">{confirmedBooking.guestCount} Guest(s)</span>
                 </div>
-                <div className="flex justify-between pt-1 text-sm font-bold">
-                  <span className="text-[#0E1338]">Estimated Exchange:</span>
-                  <span className="text-[#1718DF] font-sans font-bold">{currency === 'INR' ? `₹${totalPrice.toLocaleString('en-IN')}` : `$${totalPrice} USD`}</span>
+                <div className="flex justify-between pt-1 text-sm font-semibold">
+                  <span className="text-[#0E1338]">Booking Status:</span>
+                  <span className="text-[#16A34A] font-bold">Request Logged • Instant Confirmation</span>
                 </div>
               </div>
 
@@ -169,7 +168,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   className="px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition"
                 >
                   <MessageCircle className="w-4 h-4 fill-current" />
-                  <span>Confirm Instantly via WhatsApp (+91 72089 36359)</span>
+                  <span>Confirm Instantly via WhatsApp (+91 97359 53595)</span>
                 </button>
                 <button
                   onClick={() => {
@@ -195,7 +194,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 >
                   {THERAPY_SERVICES.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.title} ({formatDuration(s.durationMin)}) - {currency === 'INR' ? `₹${s.priceINR}` : `$${s.priceUSD}`}
+                      {s.title} ({formatDuration(s.durationMin)})
                     </option>
                   ))}
                 </select>
@@ -236,57 +235,25 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-[#0E1338] font-bold mb-2">
-                    Number of Seekers
-                  </label>
-                  <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
-                    {[1, 2, 3, 4].map((num) => (
-                      <button
-                        key={num}
-                        type="button"
-                        onClick={() => setFormData({ ...formData, guestCount: num })}
-                        className={`py-2 rounded-xl text-xs font-bold border transition ${
-                          formData.guestCount === num
-                            ? 'bg-[#1718DF] border-[#1718DF] text-white shadow-sm'
-                            : 'bg-[#f8fbfd] border-[#d8e3ed] text-[#0E1338]'
-                        }`}
-                      >
-                        {num} <span className="hidden xs:inline sm:inline">{num === 1 ? 'Person' : 'Guests'}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs uppercase tracking-wider text-[#0E1338] font-bold mb-2">
-                    Currency Preference
-                  </label>
-                  <div className="flex items-center gap-2">
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-[#0E1338] font-bold mb-2">
+                  Number of Seekers
+                </label>
+                <div className="grid grid-cols-4 gap-2">
+                  {[1, 2, 3, 4].map((num) => (
                     <button
+                      key={num}
                       type="button"
-                      onClick={() => setCurrency('INR')}
-                      className={`flex-1 py-2 rounded-xl text-xs font-bold border transition ${
-                        currency === 'INR'
+                      onClick={() => setFormData({ ...formData, guestCount: num })}
+                      className={`py-2.5 rounded-xl text-xs font-bold border transition ${
+                        formData.guestCount === num
                           ? 'bg-[#1718DF] border-[#1718DF] text-white shadow-sm'
-                          : 'bg-[#f8fbfd] border-[#d8e3ed] text-[#0E1338]'
+                          : 'bg-[#f8fbfd] border-[#d8e3ed] text-[#0E1338] hover:border-[#1718DF]/50'
                       }`}
                     >
-                      ₹ INR (India)
+                      {num} <span className="hidden xs:inline sm:inline">{num === 1 ? 'Seeker' : 'Seekers'}</span>
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => setCurrency('USD')}
-                      className={`flex-1 py-2 rounded-xl text-xs font-bold border transition ${
-                        currency === 'USD'
-                          ? 'bg-[#1718DF] border-[#1718DF] text-white shadow-sm'
-                          : 'bg-[#f8fbfd] border-[#d8e3ed] text-[#0E1338]'
-                      }`}
-                    >
-                      $ USD (Global)
-                    </button>
-                  </div>
+                  ))}
                 </div>
               </div>
 
@@ -350,17 +317,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 />
               </div>
 
-              <div className="pt-4 border-t border-[#edf2f7] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 font-sans">
-                <div>
-                  <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[#475569] font-bold font-sans">Total Energy Exchange</div>
-                  <div className="text-xl sm:text-2xl font-sans font-bold text-[#1718DF]">
-                    {currency === 'INR' ? `₹${totalPrice.toLocaleString('en-IN')}` : `$${totalPrice} USD`}
-                  </div>
-                </div>
-
+              <div className="pt-4 border-t border-[#edf2f7] flex items-center justify-end font-sans">
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-6 sm:px-7 py-3 rounded-xl bg-[#1718DF] hover:bg-[#6882FF] text-white font-bold text-xs uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 active:scale-95"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#1718DF] hover:bg-[#6882FF] text-white font-bold text-xs uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 active:scale-95"
                 >
                   <span>Request Sanctuary Slot</span>
                   <ArrowRight className="w-4 h-4 text-[#ffd875]" />

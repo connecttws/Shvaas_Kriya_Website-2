@@ -1,5 +1,5 @@
 /**
- * Procedural Himalayan Singing Bowl & Gong Audio Synthesizer
+ * Procedural Shvaas Singing Bowl & Gong Audio Synthesizer
  * Uses Web Audio API with harmonic overtones and organic acoustic beat frequencies.
  * 100% procedural with zero external audio file dependencies.
  */
@@ -106,7 +106,7 @@ export function playSingingBowlStrike(options: StrikeOptions = {}) {
 }
 
 /**
- * Continuous soothing Himalayan drone background sound for meditation
+ * Continuous soothing Shvaas drone background sound for meditation
  */
 let ambientGainNode: GainNode | null = null;
 let ambientOscillators: OscillatorNode[] = [];

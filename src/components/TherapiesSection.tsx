@@ -20,9 +20,9 @@ export const TherapiesSection: React.FC<TherapiesSectionProps> = ({
 
   const categories = [
     { id: 'all', label: 'All Offerings' },
-    { id: 'individual', label: '1-on-1 & Couples' },
+    { id: 'individual', label: '1-on-1 Sessions' },
     { id: 'deep_therapy', label: 'Deep Energetic' },
-    { id: 'group', label: 'Group Sound Baths' },
+    { id: 'group', label: 'Group & Ecstasy Dance' },
     { id: 'training', label: 'Teacher Training' },
   ];
 
@@ -47,21 +47,21 @@ export const TherapiesSection: React.FC<TherapiesSectionProps> = ({
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#86EFAC] text-[#16A34A] text-xs uppercase tracking-[0.2em] mb-4 font-bold shadow-sm font-sans">
             <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
-            Sacred Modalities & Sound Therapies
+            Sacred Modalities &amp; Sound Therapies
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-[#0E1338] tracking-tight mb-4">
-            Ancient Himalayan Resonances, Masterfully Applied
+            Ancient Shvaas Resonances, Masterfully Applied
           </h2>
 
           <p className="text-base sm:text-lg text-[#1E293B] font-sans font-normal leading-relaxed max-w-2xl mx-auto">
-            Every session at Shvaas Kriya Retreat is tailored to your unique rhythm. Using hand-hammered seven-metal Himalayan bowls and Solfeggio frequencies, we guide your breath and mind into deep restorative stillness.
+            Every session at Shvaas Kriya Healing is tailored to your unique rhythm. Using hand-hammered seven-metal Shvaas bowls and Solfeggio frequencies, we guide your breath and mind into deep restorative stillness.
           </p>
 
-          {/* Category Tabs & Currency Switcher */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#e2edf6] pb-6">
-            <div className="relative w-full sm:w-auto overflow-hidden">
-              <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0 scrollbar-none [-webkit-overflow-scrolling:touch]">
+          {/* Category Tabs */}
+          <div className="mt-8 flex justify-center border-b border-[#e2edf6] pb-6">
+            <div className="relative overflow-hidden max-w-full">
+              <div className="flex items-center justify-center gap-1.5 overflow-x-auto pb-2 sm:pb-0 scrollbar-none [-webkit-overflow-scrolling:touch]">
                 {categories.map((cat) => (
                   <button
                     key={cat.id}
@@ -77,25 +77,12 @@ export const TherapiesSection: React.FC<TherapiesSectionProps> = ({
                 ))}
               </div>
             </div>
-
-            {/* Currency Switcher */}
-            <div className="flex items-center gap-2 bg-[#f1f6fb] border border-[#d8e3ed] px-3.5 py-1.5 rounded-full text-xs shadow-sm shrink-0">
-              <span className="text-[#0E1338] font-bold">Display:</span>
-              <button
-                onClick={onToggleCurrency}
-                className="font-bold text-[#1718DF] hover:text-[#0E1338] transition"
-              >
-                {currency === 'INR' ? '₹ INR (Indian Rupee)' : '$ USD (US Dollar)'}
-              </button>
-            </div>
           </div>
         </div>
 
         {/* Therapy Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
           {filteredServices.map((service) => {
-            const displayPrice = currency === 'INR' ? `₹${service.priceINR.toLocaleString('en-IN')}` : `$${service.priceUSD}`;
-
             return (
               <div
                 key={service.id}
@@ -153,11 +140,9 @@ export const TherapiesSection: React.FC<TherapiesSectionProps> = ({
 
                 {/* Card Footer */}
                 <div className="pt-4 border-t border-[#edf2f7] flex items-center justify-between gap-2 font-sans">
-                  <div className="min-w-0">
-                    <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[#475569] font-bold font-sans truncate">Energy Exchange</div>
-                    <div className="text-xl sm:text-2xl font-bold font-sans text-[#1718DF]">
-                      {displayPrice}
-                    </div>
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#475569]">
+                    <Clock className="w-3.5 h-3.5 text-[#1718DF]" />
+                    <span>{formatDuration(service.durationMin)}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -202,7 +187,7 @@ export const TherapiesSection: React.FC<TherapiesSectionProps> = ({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <span className="text-[10px] uppercase tracking-widest text-[#ffd875] font-bold block mb-1">
-                    Rishikesh Sanctuary Session
+                    Rishikesh &amp; Pune Sanctuary Session
                   </span>
                   <h3 className="text-xl sm:text-2xl font-sans font-bold text-white">
                     {modalService.title}
@@ -215,7 +200,7 @@ export const TherapiesSection: React.FC<TherapiesSectionProps> = ({
 
                 <div className="p-3.5 sm:p-4 rounded-2xl bg-[#f8fbfe] border border-[#e2edf6] space-y-2">
                   <div className="text-xs uppercase tracking-wider font-bold text-[#1718DF] font-sans">
-                    Preparation & Sanctuary Etiquette:
+                    Preparation &amp; Sanctuary Etiquette:
                   </div>
                   <ul className="text-xs sm:text-sm space-y-1 text-[#334155] list-disc list-inside font-sans">
                     <li>Wear loose, breathable cotton or natural fiber clothing without metallic buckles.</li>
@@ -225,11 +210,9 @@ export const TherapiesSection: React.FC<TherapiesSectionProps> = ({
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#edf2f7] font-sans">
-                  <div>
-                    <span className="text-xs text-[#475569] font-bold block">Duration: {formatDuration(modalService.durationMin)}</span>
-                    <span className="text-2xl font-sans font-bold text-[#1718DF]">
-                      {currency === 'INR' ? `₹${modalService.priceINR.toLocaleString('en-IN')}` : `$${modalService.priceUSD}`}
-                    </span>
+                  <div className="flex items-center gap-2 text-sm text-[#475569] font-bold">
+                    <Clock className="w-4 h-4 text-[#1718DF]" />
+                    <span>Duration: {formatDuration(modalService.durationMin)}</span>
                   </div>
 
                   <button

@@ -1,5 +1,5 @@
 /**
- * Sacred Healing Data, Solfeggio Harmonics, and Session Logic for Shvaas Kriya Retreat Rishikesh
+ * Sacred Healing Data, Solfeggio Harmonics, and Session Logic for Shvaas Kriya Healing (Rishikesh, Pune & Online)
  */
 
 export interface ChakraInfo {
@@ -30,7 +30,7 @@ export const CHAKRAS: ChakraInfo[] = [
     element: 'Earth (Prithvi)',
     mantra: 'LAM',
     benefits: 'Liberating guilt & fear, grounding stability, foundational security in the physical body.',
-    singingBowlSize: '12" Large Deep Himalayan Bronze',
+    singingBowlSize: '12" Large Deep Shvaas Bronze',
   },
   {
     id: 'sacral',
@@ -126,7 +126,7 @@ export interface TherapyService {
   durationMin: number;
   priceINR: number;
   priceUSD: number;
-  highlight: string;
+  highlight?: string;
   description: string;
   benefits: string[];
   instruments: string[];
@@ -145,7 +145,7 @@ export const THERAPY_SERVICES: TherapyService[] = [
     highlight: 'Most Requested Personalized Session',
     description: 'A bespoke 1-on-1 vibrational sanctuary crafted around your personal energetic diagnostic. Ancient 7-metal Tibetan bowls are placed directly on and around your physical body to dissolve deep tension.',
     benefits: ['Relief from chronic nervous exhaustion', 'Cellular vibrational realignment', 'Deep theta state induction in under 15 mins', 'Release of somatic grief and mental loops'],
-    instruments: ['Full Moon Himalayan Bowls', 'Tibetan Tingsha Cymbals', 'Wind Gongs', 'Koshi Chimes'],
+    instruments: ['Full Moon Shvaas Bowls', 'Tibetan Tingsha Cymbals', 'Wind Gongs', 'Koshi Chimes'],
     image: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=800&auto=format&fit=crop'
   },
   {
@@ -159,36 +159,49 @@ export const THERAPY_SERVICES: TherapyService[] = [
     highlight: 'Deep Energetic Realignment',
     description: 'Sequential diagnostic scanning using acoustic biofield feedback followed by targeted frequency stimulation from Root (396Hz) up to Crown (963Hz) using specifically pitched singing vessels.',
     benefits: ['Clear energetic sluggishness across major vortices', 'Revitalized spinal prana flow', 'Heightened emotional balance and vitality', 'Restoration of natural circadian harmony'],
-    instruments: ['Complete 7-Note Himalayan Singing Bowl Octave', 'Bison-Leather Mallets', 'Chakra Tuning Bells'],
+    instruments: ['Complete 7-Note Shvaas Singing Bowl Octave', 'Bison-Leather Mallets', 'Chakra Tuning Bells'],
     image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop'
   },
   {
-    id: 'couple-sound-therapy',
-    title: 'Couple Harmonic Sound Therapy',
+    id: 'harmonic-sound-therapy',
+    title: 'Harmonic Resonance Sound Therapy',
     sanskritSubtitle: 'Yugala Nada Sangam',
     category: 'individual',
     durationMin: 60,
     priceINR: 4800,
     priceUSD: 60,
-    highlight: 'Intimate Shared Frequency Healing',
-    description: 'Designed for partners, friends, or companions seeking to deepen heart coherence, harmonize energetic boundaries, and release collective stress in an intimate candlelit sanctuary.',
-    benefits: ['Synchronized heart rate variability (HRV)', 'Dissolves unspoken tension & fosters compassion', 'Shared serene sensory experience in Rishikesh', 'Sacred tea ritual afterward'],
+    highlight: 'Harmonic Frequency Healing',
+    description: 'Designed for companions or seekers seeking to deepen heart coherence, harmonize energetic boundaries, and release collective stress in an intimate candlelit sanctuary.',
+    benefits: ['Synchronized heart rate variability (HRV)', 'Dissolves unspoken tension & fosters compassion', 'Shared serene sensory experience', 'Sacred tea ritual afterward'],
     instruments: ['Twin Full Moon Bowls', 'Heart-Tuned 639Hz Resonators', 'Ocean Harp', 'Subtle Rainsticks'],
     image: 'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?q=80&w=800&auto=format&fit=crop'
   },
   {
     id: 'group-sound-bath',
-    title: 'Himalayan Group Sound Bath Immersion',
+    title: 'Shvaas Group Sound Bath Immersion',
     sanskritSubtitle: 'Maha Nada Snana',
     category: 'group',
     durationMin: 60,
     priceINR: 900,
     priceUSD: 12,
-    highlight: 'Daily Sacred Gathering at Sunset',
-    description: 'Surrender onto plush sheepskin mattresses under soft amber candlelight. A symphony of massive Himalayan gongs, resonant singing bowls, and sacred Himalayan bells washes away the noise of modern life.',
+    description: 'Surrender onto plush sheepskin mattresses under soft amber candlelight. A symphony of massive Shvaas gongs, resonant singing bowls, and sacred Shvaas bells washes away the noise of modern life.',
     benefits: ['Effortless collective meditation', 'Complete nervous system reset', 'Relieves travel fatigue and high-altitude acclimation strain', 'Accessible to beginners & experienced meditators'],
     instruments: ['32" Chau Gong', '14 Large Hand-Hammered Bowls', 'Koshi Air & Earth Chimes', 'Monochord Harmonics'],
     image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=800&auto=format&fit=crop'
+  },
+  {
+    id: 'ecstasy-dance',
+    title: 'Ecstasy Dance',
+    sanskritSubtitle: 'Ananda Tandava',
+    category: 'group',
+    durationMin: 90,
+    priceINR: 1200,
+    priceUSD: 18,
+    highlight: 'Conscious Movement & Sacred Rhythm',
+    description: 'A transformative, substance-free conscious dance journey blending rhythmic live percussion, immersive acoustic soundscapes, and intuitive movement. Free your body, release emotional blocks, and experience pure ecstatic presence.',
+    benefits: ['Liberating emotional and physical release', 'Natural endorphin release & stress dissipation', 'Deep somatic nervous system reset', 'Conscious collective rhythm & joyful presence'],
+    instruments: ['Live Shamanic Drums & Percussion', 'Seven-Metal Shvaas Bowls', 'Dynamic Soundscapes', 'Grounding Koshi Chimes'],
+    image: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=800&auto=format&fit=crop'
   },
   {
     id: 'tibetan-sound-massage',
@@ -206,16 +219,16 @@ export const THERAPY_SERVICES: TherapyService[] = [
   },
   {
     id: 'teacher-training-certification',
-    title: 'Certified Himalayan Sound Healer Training',
+    title: 'Certified Shvaas Sound Healer Training',
     sanskritSubtitle: 'Nada Yoga Acharya Course',
     category: 'training',
     durationMin: 1800, // Multi-day course
     priceINR: 28000,
     priceUSD: 350,
-    highlight: 'Accredited Intensive in Rishikesh',
-    description: 'Master the ancient art and modern neuroscience of Tibetan Singing Bowls, Gong playing, Aura diagnostics, and therapeutic 1-on-1 protocols from master healers in the foothills of the Himalayas.',
+    highlight: 'Accredited Intensive in Rishikesh & Pune',
+    description: 'Master the ancient art and modern neuroscience of Shvaas Singing Bowls, Gong playing, Chakra harmonics, and therapeutic 1-on-1 protocols from master healers in sacred sanctuaries.',
     benefits: ['International Practitioner Certification', 'Hands-on training with antique 7-metal bowls', 'Complete therapy sequence manuals', 'Lifetime guidance and bowl acquisition support'],
-    instruments: ['Full Professional Sound Kit Training', 'Master Gongs', 'Antique Himalayan Artifacts'],
+    instruments: ['Full Professional Sound Kit Training', 'Master Gongs', 'Antique Shvaas Artifacts'],
     image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop'
   }
 ];
@@ -326,8 +339,8 @@ export function validateBookingForm(booking: Partial<BookingDetails>): BookingVa
   
   let totalAmount = 0;
   if (service) {
-    // If it's a couple session, guest count is inherently 2
-    if (service.id === 'couple-sound-therapy') {
+    // If it's a dual session, guest count is inherently 2
+    if (service.id === 'harmonic-sound-therapy') {
       totalAmount = currency === 'USD' ? service.priceUSD : service.priceINR;
     } else if (service.category === 'training') {
       totalAmount = (currency === 'USD' ? service.priceUSD : service.priceINR) * guestCount;
@@ -350,7 +363,7 @@ export function calculateSessionPrice(serviceId: string, guests: number, currenc
   const service = THERAPY_SERVICES.find(s => s.id === serviceId);
   if (!service) return 0;
   const unitPrice = currency === 'USD' ? service.priceUSD : service.priceINR;
-  if (service.id === 'couple-sound-therapy') return unitPrice;
+  if (service.id === 'harmonic-sound-therapy') return unitPrice;
   return unitPrice * Math.max(1, guests);
 }
 

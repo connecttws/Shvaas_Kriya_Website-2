@@ -12,18 +12,18 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://shvaaskriya.com'),
-  title: "Shvaas Kriya Retreat | Rishikesh & Online Sanctuary",
+  title: "Shvaas Kriya Healing | Rishikesh, Pune & Online Sanctuary",
   description:
-    "A space to reconnect through breath, sound & stillness. Explore mindful sessions, soulful retreats in Rishikesh, and learning journeys rooted in presence.",
+    "A space to reconnect through breath, sound & stillness. Explore mindful sessions, soulful healing journeys in Rishikesh, Pune & Online, and learning journeys rooted in presence.",
   icons: {
     icon: "/images/shvaas-logo.png",
     shortcut: "/images/shvaas-logo.png",
     apple: "/images/shvaas-logo.png",
   },
   openGraph: {
-    title: "Shvaas Kriya Retreat | Breathe · Listen · Reconnect",
+    title: "Shvaas Kriya Healing | Breathe. Release. Reconnect",
     description:
-      "A space to reconnect through breath, sound & stillness. Mindful sessions, soulful retreats in Rishikesh, and learning journeys.",
+      "A space to reconnect through breath, sound & stillness. Mindful sessions, soulful healing journeys in Rishikesh, Pune & Online, and learning journeys.",
     images: ["/images/shvaas-logo.png"],
     type: "website",
   },

@@ -56,14 +56,14 @@ export const WhatIsSoundHealing: React.FC<WhatIsSoundHealingProps> = ({ onLearnM
                 </p>
               </div>
 
-              {/* The Himalayas */}
+              {/* The Shvaas Tradition */}
               <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#f8fbfe] to-[#f4fcf7] border-l-4 border-l-[#1718DF] border-t border-r border-b border-[#e2edf6] hover:border-[#22C55E]/40 transition-all shadow-sm">
                 <h4 className="text-base font-bold text-[#1718DF] font-sans mb-0.5 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#1718DF] shrink-0" />
-                  <span>The Himalayan Tradition</span>
+                  <span>The Shvaas Tradition</span>
                 </h4>
                 <p className="text-sm text-[#1E293B] font-sans font-normal leading-relaxed">
-                  For centuries, Tibetan monks have used metal singing bowls in meditation and ceremonial practices to induce deep trance states.
+                  For centuries, meditative traditions have used metal singing bowls in ceremonial practices to induce deep trance states and cellular harmony.
                 </p>
               </div>
 
@@ -106,10 +106,10 @@ export const WhatIsSoundHealing: React.FC<WhatIsSoundHealingProps> = ({ onLearnM
                 
                 <div className="absolute bottom-3 left-3 right-3 p-2 rounded-xl bg-white/95 border border-[#86EFAC]/70 text-center shadow-md">
                   <span className="text-[10px] uppercase tracking-widest text-[#1718DF] font-bold block font-sans">
-                    Himalayan Sound Healer
+                    Shvaas Sound Healer
                   </span>
                   <span className="text-[11px] text-[#0E1338] font-sans font-semibold">
-                    Rishikesh Himalayan Foothills
+                    Rishikesh &amp; Pune Sanctuaries
                   </span>
                 </div>
               </div>
@@ -139,7 +139,7 @@ export const WhatIsSoundHealing: React.FC<WhatIsSoundHealingProps> = ({ onLearnM
                   </defs>
                   <text className="text-[10px] uppercase tracking-[0.28em] fill-[#1718DF] font-bold">
                     <textPath href="#circlePathLight" startOffset="0%">
-                      • Shvaas Kriya Retreat • Rishikesh •
+                      • Shvaas Kriya Healing • Rishikesh &amp; Pune •
                     </textPath>
                   </text>
                 </svg>

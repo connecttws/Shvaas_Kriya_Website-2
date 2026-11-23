@@ -12,22 +12,22 @@ export const Footer: React.FC = () => {
               <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 shadow-md border border-white/25 bg-[#1718DF] flex items-center justify-center">
                 <img
                   src="/images/shvaas-logo.png"
-                  alt="Shvaas Kriya Retreat Logo"
+                  alt="Shvaas Kriya Healing Logo"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div>
                 <span className="font-sans text-xl font-bold tracking-wider text-white block">
-                  Shvaas Kriya Retreat
+                  Shvaas Kriya Healing
                 </span>
                 <span className="text-[10px] tracking-widest text-[#ffd875] uppercase font-sans font-semibold">
-                  Release • Restore • Reconnect
+                  Breathe • Release • Reconnect
                 </span>
               </div>
             </div>
 
             <p className="text-sm text-[#DFE6FC] leading-relaxed font-normal">
-              A space to reconnect through breath, sound & stillness. Explore mindful sessions, soulful retreats in Rishikesh, and learning journeys rooted in presence.
+              A space to reconnect through breath, sound &amp; stillness. Explore mindful sessions, soulful healing journeys in Rishikesh, Pune &amp; Online, and learning journeys rooted in presence.
             </p>
 
             <div className="pt-2">
@@ -35,7 +35,7 @@ export const Footer: React.FC = () => {
                 Sanctuary Ethos
               </span>
               <span className="text-base font-sans font-semibold text-white flex items-center gap-1.5">
-                <span>Breathe · Listen · Reconnect</span>
+                <span>Breathe. Release. Reconnect</span>
                 <span className="w-2 h-2 rounded-full bg-[#22C55E] inline-block" />
               </span>
             </div>
@@ -95,7 +95,13 @@ export const Footer: React.FC = () => {
               <li>
                 <a href="#therapies" className="hover:text-white transition flex items-center gap-1.5">
                   <ChevronRight className="w-3.5 h-3.5 text-[#ffd875]" />
-                  <span>Couple Sound Therapy</span>
+                  <span>Ecstasy Dance</span>
+                </a>
+              </li>
+              <li>
+                <a href="#therapies" className="hover:text-white transition flex items-center gap-1.5">
+                  <ChevronRight className="w-3.5 h-3.5 text-[#ffd875]" />
+                  <span>Harmonic Sound Therapy</span>
                 </a>
               </li>
               <li>
@@ -127,31 +133,31 @@ export const Footer: React.FC = () => {
             <div className="flex items-start gap-2.5 text-xs text-[#DFE6FC]">
               <MapPin className="w-4 h-4 text-[#ffd875] shrink-0 mt-0.5" />
               <span>
-                Tapovan Riverside & Partner Retreat Sanctuaries, Rishikesh, Uttarakhand, 249192
+                Tapovan Riverside, Rishikesh &amp; Pune Sanctuaries, India
               </span>
             </div>
             <div className="flex items-center gap-2.5 text-xs text-[#DFE6FC]">
               <Mail className="w-4 h-4 text-[#ffd875] shrink-0" />
-              <a href="mailto:connect@shvaaskriyaretreat.com" className="hover:text-white transition">
-                connect@shvaaskriyaretreat.com
+              <a href="mailto:connect@shvaaskriyahealing.com" className="hover:text-white transition">
+                connect@shvaaskriyahealing.com
               </a>
             </div>
             <div className="flex items-center gap-2.5 text-xs text-[#DFE6FC]">
               <Phone className="w-4 h-4 text-[#ffd875] shrink-0" />
-              <a href="tel:+917208936359" className="hover:text-white transition">
-                +91 72089 36359
+              <a href="tel:+919735953595" className="hover:text-white transition">
+                +91 97359 53595
               </a>
             </div>
 
             {/* Direct WhatsApp Action Button */}
             <div className="pt-2">
               <a
-                href="https://wa.me/917208936359"
+                href="https://wa.me/919735953595"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#1fb956] text-white text-xs font-bold shadow-md transition"
               >
-                <span>WhatsApp Desk (+91 72089 36359)</span>
+                <span>WhatsApp Desk (+91 97359 53595)</span>
               </a>
             </div>
           </div>
@@ -160,10 +166,10 @@ export const Footer: React.FC = () => {
         {/* Bottom Copyright Bar */}
         <div className="pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#DFE6FC] gap-4">
           <div>
-            Copyright © {new Date().getFullYear()} Shvaas Kriya Retreat | All Rights Reserved
+            Copyright © {new Date().getFullYear()} Shvaas Kriya Healing | All Rights Reserved
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-[#DFE6FC]/80">Rishikesh & Online Sanctuary</span>
+            <span className="text-[#DFE6FC]/80">Rishikesh, Pune &amp; Online Sanctuary</span>
           </div>
         </div>
       </div>

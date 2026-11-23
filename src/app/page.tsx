@@ -94,7 +94,7 @@ export default function Home() {
             <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/95 border border-[#86EFAC]/80 text-[#1718DF] text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-[0.2em] mb-4 sm:mb-6 shadow-sm font-bold font-sans max-w-full">
               <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse shrink-0" />
               <span className="truncate sm:overflow-visible">
-                <span className="hidden sm:inline">Rishikesh &amp; Online Sanctuary • </span>Breathe · Listen · Reconnect
+                <span className="hidden sm:inline">Rishikesh, Pune &amp; Online Sanctuary • </span>Breathe. Release. Reconnect
               </span>
               <Sparkles className="w-3.5 h-3.5 text-[#1718DF] shrink-0" />
             </div>
@@ -102,7 +102,7 @@ export default function Home() {
             {/* Verified Headline lockup with balanced responsive sizing */}
             <h1 className="font-serif tracking-tight text-[#0E1338] max-w-4xl mx-auto mb-3 sm:mb-4">
               <span className="block text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] sm:leading-[1.14]">
-                Welcome to Shvaas Kriya Retreat
+                Welcome to Shvaas Kriya Healing
               </span>
               <span className="block text-base sm:text-2xl md:text-3xl font-serif italic font-normal text-[#1718DF] leading-snug mt-2 sm:mt-3">
                 A Space to Reconnect Through Breath, Sound &amp; Stillness
@@ -111,7 +111,7 @@ export default function Home() {
 
             {/* Sub-copy from Client Brief - High Contrast & Dark Legibility */}
             <p className="text-sm sm:text-base md:text-lg text-[#334155] font-sans font-normal max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed px-2">
-              Step away from the noise of everyday life and make room for yourself. Explore mindful sessions, soulful retreats in Rishikesh, and learning journeys rooted in breath, sound, and presence.
+              Step away from the noise of everyday life and make room for yourself. Explore mindful sessions, soulful healing journeys in Rishikesh, Pune &amp; Online, and learning journeys rooted in breath, sound, and presence.
             </p>
 
             {/* Unified Hero CTAs with balanced mobile touch targets */}
@@ -131,13 +131,13 @@ export default function Home() {
               <div className="grid grid-cols-2 sm:flex items-center gap-2 sm:gap-3.5 w-full sm:w-auto">
                 <button
                   onClick={() => {
-                    const el = document.getElementById('retreats');
+                    const el = document.getElementById('healing');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                     else handleOpenBooking();
                   }}
                   className="w-full sm:w-auto px-4 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-[#f1f6fb] text-[#0E1338] border border-[#CCD6F7] hover:border-[#1718DF] text-xs uppercase tracking-wider sm:tracking-[0.16em] font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm font-sans"
                 >
-                  <span>Find Retreat</span>
+                  <span>Find Healing</span>
                 </button>
 
                 <button
@@ -175,7 +175,7 @@ export default function Home() {
                 Sometimes, All You Need Is a Moment to Breathe.
               </h2>
               <p className="text-base sm:text-lg text-[#1E293B] font-sans font-normal leading-relaxed max-w-3xl mx-auto">
-                In a world that constantly asks you to do more, Shvaas Kriya Retreat invites you to slow down, listen inward, and reconnect with what matters. Through breathwork, yoga, sound, and mindful experiences, we create space for stillness, reflection, and meaningful connection.
+                In a world that constantly asks you to do more, Shvaas Kriya Healing invites you to slow down, release tension, and reconnect with what matters. Through breathwork, yoga, sound, and mindful experiences, we create space for stillness, reflection, and meaningful connection.
               </p>
             </div>
           </section>
@@ -234,7 +234,7 @@ export default function Home() {
           />
         </RevealOnScroll>
 
-        {/* ===================== PENDULUM DOWSING & FREQUENCY DIAGNOSTIC ENGINE ===================== */}
+        {/* ===================== FREQUENCY DIAGNOSTIC ENGINE ===================== */}
         <RevealOnScroll>
           <FrequencyDiagnostic
             onBookRecommended={handleOpenBooking}
@@ -269,9 +269,9 @@ export default function Home() {
           <FAQSection />
         </RevealOnScroll>
 
-        {/* ===================== RETREATS IN RISHIKESH (Exact Client Copy) ===================== */}
+        {/* ===================== HEALING IN RISHIKESH & PUNE ===================== */}
         <RevealOnScroll>
-          <section id="retreats" className="py-20 sm:py-24 relative bg-gradient-to-b from-[#f1f6fb] via-[#f7fcf8] to-white border-t border-[#e2eaf2] overflow-hidden scroll-mt-20">
+          <section id="healing" className="py-20 sm:py-24 relative bg-gradient-to-b from-[#f1f6fb] via-[#f7fcf8] to-white border-t border-[#e2eaf2] overflow-hidden scroll-mt-20">
             {/* Ambient Dual-Tone Blue & Baby Green Glows */}
             <div className="absolute top-0 left-1/4 w-80 h-80 rounded-full bg-[#22C55E]/10 pointer-events-none blur-3xl" />
             <div className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-[#1718DF]/10 pointer-events-none blur-3xl" />
@@ -279,18 +279,18 @@ export default function Home() {
             <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#86EFAC] text-[#16A34A] text-xs uppercase tracking-[0.2em] mb-4 font-bold shadow-sm font-sans">
                 <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-                Retreats in Rishikesh
+                Healing in Rishikesh &amp; Pune
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-[#0E1338] mb-4 tracking-tight leading-tight">
-                Come to Rishikesh. Make Space for Yourself.
+                Come to Rishikesh &amp; Pune. Make Space for Yourself.
               </h2>
               <p className="text-base sm:text-lg text-[#1E293B] font-sans font-normal max-w-3xl mx-auto mb-8 leading-relaxed">
-                Discover Rishikesh through thoughtfully curated retreats that bring together mindful mornings, sound healing, sattvic meals, herbal teas, local explorations, and the beauty of Ganga Aarti. Each retreat is shaped around the experience, with selected hospitality partners and spaces that complement the journey.
+                Discover Rishikesh and Pune through thoughtfully curated healing journeys that bring together mindful mornings, sound healing, sattvic meals, herbal teas, local explorations, and the beauty of peaceful stillness. Each journey is shaped around the experience, with selected hospitality partners and spaces that complement the journey.
               </p>
 
-              {/* Retreat Highlights Badges */}
+              {/* Healing Highlights Badges */}
               <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10">
-                {['Mindful Mornings & Yoga', 'Sound & Aqua Sound Healing', 'Sattvic Meals & Herbal Teas', 'Ganga Aarti & Local Explorations', 'Curated Boutique Spaces'].map((item, idx) => (
+                {['Mindful Mornings & Yoga', 'Sound & Aqua Sound Healing', 'Sattvic Meals & Herbal Teas', 'Peaceful Explorations', 'Curated Boutique Spaces'].map((item, idx) => (
                   <span
                     key={idx}
                     className="text-xs sm:text-sm font-semibold text-[#0E1338] bg-white border border-[#86EFAC]/70 px-3.5 py-1.5 rounded-full shadow-sm font-sans flex items-center gap-1.5"
@@ -307,7 +307,7 @@ export default function Home() {
                   Your Journey Back to Yourself Can Begin Here.
                 </h3>
                 <p className="text-sm sm:text-base text-[#1E293B] font-sans font-normal mb-6 leading-relaxed">
-                  Find the session, retreat, or learning journey that feels right for you.
+                  Find the session, healing journey, or learning path that feels right for you.
                 </p>
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
                   <button
@@ -317,12 +317,12 @@ export default function Home() {
                     Explore Experiences / Enquire Now
                   </button>
                   <a
-                    href="https://wa.me/917208936359"
+                    href="https://wa.me/919735953595"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto px-5 sm:px-7 py-3.5 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-md active:scale-95 font-sans"
                   >
-                    <span>Chat on WhatsApp (+91 72089 36359)</span>
+                    <span>Chat on WhatsApp (+91 97359 53595)</span>
                   </a>
                 </div>
               </div>

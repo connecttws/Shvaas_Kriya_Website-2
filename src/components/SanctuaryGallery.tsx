@@ -5,21 +5,21 @@ export const SanctuaryGallery: React.FC = () => {
   const pillars = [
     {
       icon: Mountain,
-      title: 'Sacred Himalayan Prana',
-      subtitle: 'Riverside Sanctuary in Rishikesh',
-      desc: 'Nestled along the pristine banks of the sacred Ganga in Rishikesh, the natural tranquility and fresh mountain prana carry deep grounding and emotional renewal.'
+      title: 'Sacred Shvaas Prana',
+      subtitle: 'Sanctuaries in Rishikesh & Pune',
+      desc: 'Nestled along sacred sanctuaries in Rishikesh and Pune, the natural tranquility and fresh prana carry deep grounding and emotional renewal.'
     },
     {
       icon: Flame,
       title: '7-Metal Hand-Hammered Alloys',
       subtitle: 'Gold, Silver, Copper, Iron, Tin, Lead, Zinc',
-      desc: 'Our authentic full-moon singing bowls are forged under specific astrological alignments by multi-generational Himalayan coppersmiths, vibrating for up to 90 seconds per strike.'
+      desc: 'Our authentic full-moon singing bowls are forged under specific astrological alignments by multi-generational Shvaas coppersmiths, vibrating for up to 90 seconds per strike.'
     },
     {
       icon: Moon,
       title: 'Sacred Temple Smudging & Biofield Cleanse',
-      subtitle: 'Wild Himalayan Cedar & Sage',
-      desc: 'Each session begins with traditional juniper incense smudging and Tibetan tingsha chime invocations to clear negative energetic residues from the aura.'
+      subtitle: 'Wild Shvaas Cedar & Sage',
+      desc: 'Each session begins with traditional juniper incense smudging and Tibetan tingsha chime invocations to clear negative energetic residues from the body and mind.'
     },
   ];
 
@@ -29,13 +29,13 @@ export const SanctuaryGallery: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18140e] border border-[#382d18] text-[#d4af37] text-xs uppercase tracking-[0.25em] mb-4">
             <Mountain className="w-3.5 h-3.5" />
-            The Himalayan Sanctuary
+            The Shvaas Sanctuary
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-[#fff8eb] tracking-tight mb-5">
             Where Ancient Wisdom Meets Sacred Stillness
           </h2>
           <p className="text-base sm:text-lg text-[#b0a595] font-sans font-normal leading-relaxed">
-            Rishikesh is the historic world center of yoga, meditation, and spiritual awakening. Shvaas Kriya Retreat was established to create space for conscious breath, sound, and deep personal reconnection.
+            Rishikesh and Pune are historic centers of conscious living and spiritual awakening. Shvaas Kriya Healing was established to create space for conscious breath, sound, and deep personal reconnection.
           </p>
         </div>
 

@@ -146,7 +146,7 @@ export const FrequencyDiagnostic: React.FC<FrequencyDiagnosticProps> = ({
 
               <div className="pt-4 border-t border-[#edf2f7] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="text-sm sm:text-base text-[#0E1338] font-bold font-sans">
-                  Recommended Rishikesh Protocol Available
+                  Recommended Healing Protocol Available
                 </div>
                 <button
                   onClick={() => onBookRecommended(selectedConcern.recommendedServiceId)}

@@ -83,7 +83,7 @@ export const OffersShowcase: React.FC<OffersShowcaseProps> = ({ onSelectOffer })
             Explore our experiences
           </h2>
           <p className="text-base sm:text-lg text-[#1E293B] font-sans font-normal leading-relaxed mt-2.5 max-w-2xl mx-auto">
-            Find the session, retreat, or learning journey that feels right for you.
+            Find the session, healing journey, or learning path that feels right for you.
           </p>
         </div>
 

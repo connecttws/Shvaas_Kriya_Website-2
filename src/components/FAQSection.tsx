@@ -10,12 +10,12 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
-    question: 'Where do Shvaas Kriya retreats take place?',
-    answer: 'Retreats are curated with selected hospitality partners and spaces in and around Rishikesh. The venue is shared for each retreat.'
+    question: 'Where do Shvaas Kriya healing sessions take place?',
+    answer: 'Healing sessions and journeys are curated with selected hospitality partners and spaces in Rishikesh, Pune, and online.'
   },
   {
     question: 'Are Shvaas Kriya sessions available online and offline?',
-    answer: 'Yes. Both online and in-person options are offered, subject to the current schedule.'
+    answer: 'Yes. Both online and in-person options are offered across Rishikesh and Pune, subject to the current schedule.'
   },
   {
     question: 'What is the difference between Shvaas Kriya TTC and Sound Healing TTC?',
@@ -26,12 +26,12 @@ const FAQS: FAQItem[] = [
     answer: 'It is a unique water-based sound experience where water and resonant sound come together to create an immersive moment of calm. Review specific session details for format, venue, and safety.'
   },
   {
-    question: 'What is included in a retreat?',
-    answer: 'Inclusions vary by package. Each retreat schedule lists confirmed accommodation, sattvic meals, guided breathwork, sound healing sessions, local Ganga excursions, and transfers.'
+    question: 'What is included in a healing journey?',
+    answer: 'Inclusions vary by package. Each healing journey schedule lists confirmed accommodation, sattvic meals, guided breathwork, sound healing sessions, local excursions, and peaceful reflection.'
   },
   {
     question: 'How do I book or enquire?',
-    answer: 'Use the booking form on this site, reach out directly on WhatsApp, or send an enquiry to our Rishikesh team for current schedules, availability, and next steps.'
+    answer: 'Use the booking form on this site, reach out directly on WhatsApp, or send an enquiry to our team in Rishikesh, Pune & Online for current schedules, availability, and next steps.'
   }
 ];
 

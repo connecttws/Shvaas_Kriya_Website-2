@@ -27,10 +27,10 @@ export const ReviewsSection: React.FC = () => {
     {
       name: 'Julian & Sarah Vance',
       location: 'Vancouver, Canada',
-      session: 'Couple Harmonic Sound Therapy',
+      session: 'Harmonic Resonance Sound Therapy',
       rating: 5,
       date: 'September 2026',
-      comment: 'A profoundly sacred experience for our 10th anniversary. The dual singing bowls tuned to the heart chakra (639Hz) created an acoustic embrace that felt out of this realm. The quiet tea ceremony in the Rishikesh riverside sanctuary afterward cemented an unforgettable memory.',
+      comment: 'A profoundly sacred experience. The dual singing bowls tuned to the heart chakra (639Hz) created an acoustic embrace that felt out of this realm. The quiet tea ceremony in the sanctuary afterward cemented an unforgettable memory.',
       verified: true,
     },
     {
@@ -48,7 +48,7 @@ export const ReviewsSection: React.FC = () => {
       session: 'Sound Healing Teacher Training Certification',
       rating: 5,
       date: 'July 2026',
-      comment: 'Completing the teacher training at Shvaas Kriya Retreat in Rishikesh was life-altering. The master teachers do not merely teach you how to hit bowls; they teach you how to listen with your subtle field, how to hold space for others, and how to heal. I now lead sound baths back home in Italy with absolute confidence.',
+      comment: 'Completing the teacher training at Shvaas Kriya Healing in Rishikesh was life-altering. The master teachers do not merely teach you how to hit bowls; they teach you how to listen with your subtle field, how to hold space for others, and how to heal. I now lead sound baths back home in Italy with absolute confidence.',
       verified: true,
     },
   ];

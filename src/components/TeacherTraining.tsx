@@ -13,7 +13,7 @@ export const TeacherTraining: React.FC<TeacherTrainingProps> = ({ onEnroll, curr
     {
       num: '01',
       title: 'Acoustic Science & The Seven Sacred Metals',
-      desc: 'The metallurgy and harmonics of antique Himalayan singing bowls, binaural frequency math, and brainwave entrainment (Beta, Alpha, Theta, Delta).'
+      desc: 'The metallurgy and harmonics of antique Shvaas singing bowls, binaural frequency math, and brainwave entrainment (Beta, Alpha, Theta, Delta).'
     },
     {
       num: '02',
@@ -22,8 +22,8 @@ export const TeacherTraining: React.FC<TeacherTrainingProps> = ({ onEnroll, curr
     },
     {
       num: '03',
-      title: 'Aura Scanning & Crystal Pendulum Dowsing',
-      desc: 'Subtle biofield diagnosis, identifying energetic blockages, auric tear repair, and boundary protection for healers.'
+      title: 'Breathwork & Pranayama Integration',
+      desc: 'Techniques for guided breathwork, conscious connected breathing, chakra activation, and nervous system regulation to deepen sound journeys.'
     },
     {
       num: '04',
@@ -47,15 +47,15 @@ export const TeacherTraining: React.FC<TeacherTrainingProps> = ({ onEnroll, curr
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#86EFAC] text-[#16A34A] text-xs uppercase tracking-[0.2em] font-bold shadow-sm font-sans">
               <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
               <Award className="w-3.5 h-3.5 text-[#16A34A]" />
-              Accredited Himalayan Certification
+              Accredited Shvaas Certification
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-[#0E1338] leading-tight">
-              Sound Healing & Shvaas Kriya Teacher Training
+              Sound Healing &amp; Shvaas Kriya Teacher Training
             </h2>
 
             <p className="text-base sm:text-lg text-[#1E293B] font-sans font-normal leading-relaxed">
-              Step into the sacred foothills of Rishikesh by the Ganga. Deepen your personal practice and explore the foundations of sound healing and breathwork through structured, certified training journeys.
+              Step into our sacred sanctuaries in Rishikesh and Pune. Deepen your personal practice and explore the foundations of sound healing and breathwork through structured, certified training journeys.
             </p>
 
             <div className="space-y-3 pt-2">
@@ -99,16 +99,16 @@ export const TeacherTraining: React.FC<TeacherTrainingProps> = ({ onEnroll, curr
           <div className="lg:col-span-5">
             <div className="rounded-3xl bg-gradient-to-b from-white via-[#f7fcf9] to-[#f4f8fc] border border-[#CCD6F7] p-5 sm:p-8 shadow-2xl relative font-sans">
               <div className="absolute -top-3 right-6 bg-gradient-to-r from-[#1718DF] to-[#16A34A] text-white font-bold text-[10px] tracking-widest uppercase px-3.5 py-1 rounded-full shadow-md font-sans">
-                Rishikesh Sanctuary
+                Rishikesh &amp; Pune
               </div>
 
               <div className="flex items-center gap-2 text-xs sm:text-sm text-[#0E1338] mb-2 font-bold font-sans">
                 <MapPin className="w-4 h-4 text-[#22C55E] shrink-0" />
-                <span>Tapovan Riverside Sanctuary, Rishikesh</span>
+                <span>Rishikesh &amp; Pune Sanctuaries</span>
               </div>
 
               <h3 className="text-xl sm:text-3xl font-sans font-bold text-[#0E1338] mb-2.5 tracking-tight">
-                Intensive Sound & Breath Immersion
+                Intensive Sound &amp; Breath Immersion
               </h3>
               <p className="text-sm sm:text-base text-[#1E293B] font-sans font-normal mb-6 leading-relaxed">
                 Complete theoretical and practical clinical immersion with full access to master singing bowls, pranayama anatomy, and personal mentorship.
@@ -117,10 +117,10 @@ export const TeacherTraining: React.FC<TeacherTrainingProps> = ({ onEnroll, curr
               <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#e2edf6] mb-6 flex items-center justify-between shadow-sm">
                 <div>
                   <div className="text-[10px] sm:text-xs uppercase tracking-wider text-[#475569] font-bold font-sans mb-1">
-                    Comprehensive Course Tuition
+                    Certification Journey
                   </div>
-                  <div className="text-2xl sm:text-3xl font-sans font-extrabold text-[#1718DF] tracking-tight">
-                    {currency === 'INR' ? '₹28,000' : '$350 USD'}
+                  <div className="text-lg sm:text-xl font-sans font-bold text-[#1718DF] tracking-tight">
+                    Comprehensive Professional Training
                   </div>
                 </div>
                 <div className="text-right">
@@ -160,7 +160,7 @@ export const TeacherTraining: React.FC<TeacherTrainingProps> = ({ onEnroll, curr
 
               <div className="mt-4 text-center">
                 <span className="text-xs text-[#334155] font-sans">
-                  Have questions? WhatsApp our mentor directly: <a href="https://wa.me/917208936359" target="_blank" rel="noopener noreferrer" className="text-[#1718DF] font-bold underline hover:text-[#22C55E] transition-colors">+91 72089 36359</a>
+                  Have questions? WhatsApp our mentor directly: <a href="https://wa.me/919735953595" target="_blank" rel="noopener noreferrer" className="text-[#1718DF] font-bold underline hover:text-[#22C55E] transition-colors">+91 97359 53595</a>
                 </span>
               </div>
             </div>

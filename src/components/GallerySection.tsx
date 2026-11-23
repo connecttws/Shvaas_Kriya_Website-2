@@ -7,7 +7,7 @@ export const GallerySection: React.FC = () => {
   const photos = [
     {
       title: 'Mindful Breath & Presence',
-      caption: 'Conscious breathwork sessions overlooking the tranquil Himalayan valleys',
+      caption: 'Conscious breathwork sessions overlooking tranquil Shvaas sanctuaries',
       image: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=1000&auto=format&fit=crop',
       span: 'col-span-1 row-span-1',
     },
@@ -30,7 +30,7 @@ export const GallerySection: React.FC = () => {
       span: 'col-span-1 md:row-span-2',
     },
     {
-      title: 'Open Sky Himalayan Sound Bath',
+      title: 'Open Sky Shvaas Sound Bath',
       caption: 'Rooftop vibrational sessions facing the sacred river and mountain vistas',
       image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1000&auto=format&fit=crop',
       span: 'col-span-1',
@@ -55,10 +55,10 @@ export const GallerySection: React.FC = () => {
             Sanctuary Life & Journeys
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-white tracking-tight mb-4">
-            Moments of Presence & Healing in Rishikesh
+            Moments of Presence &amp; Healing in Rishikesh &amp; Pune
           </h2>
           <p className="text-base sm:text-lg text-[#DFE6FC] font-sans font-normal leading-relaxed">
-            Witness the warmth, transformative stillness, and mindful connections forged during our sessions, teacher trainings, and retreats at Shvaas Kriya Retreat.
+            Witness the warmth, transformative stillness, and mindful connections forged during our sessions, teacher trainings, and journeys at Shvaas Kriya Healing.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export const GallerySection: React.FC = () => {
 
               <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 text-left transition-transform duration-300 group-hover:-translate-y-1">
                 <span className="text-[8px] sm:text-[10px] uppercase tracking-wider text-[#ffd875] font-semibold block mb-0.5 sm:mb-1">
-                  Shvaas Kriya Rishikesh
+                  Shvaas Kriya Healing
                 </span>
                 <h4 className="text-xs sm:text-lg font-sans text-white font-bold mb-0.5 sm:mb-1 leading-tight line-clamp-1 sm:line-clamp-none">
                   {photo.title}

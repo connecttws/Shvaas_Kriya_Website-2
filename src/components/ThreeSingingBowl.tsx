@@ -172,7 +172,7 @@ export const ThreeSingingBowl: React.FC<ThreeSingingBowlProps> = ({
 
     const hammeredTexture = createHammeredTexture();
 
-    // 5. Himalayan Singing Bowl Assembly
+    // 5. Shvaas Singing Bowl Assembly
     const bowlGroup = new THREE.Group();
     bowlGroup.position.set(0, 0.45, 0);
 
