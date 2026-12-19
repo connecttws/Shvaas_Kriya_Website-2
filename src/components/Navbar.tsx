@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
         }}
         className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,padding,box-shadow] duration-300 ${
           isScrolled
-            ? 'bg-[#0E1338]/95 backdrop-blur-md shadow-xl pb-2.5 sm:pb-3 border-b border-[#1718DF]/30'
+            ? 'bg-[#0E1338]/[0.97] shadow-xl pb-2.5 sm:pb-3 border-b border-[#1718DF]/30'
             : 'bg-[#1718DF] pb-3 sm:pb-3.5 shadow-md'
         }`}
       >
@@ -188,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
               {servicesDropdownOpen && (
                 <div className="absolute top-full left-0 pt-2 w-72 z-50 animate-in fade-in slide-in-from-top-1 duration-200">
-                  <div className="bg-[#0E1338] rounded-2xl shadow-2xl py-3 px-2 border border-[#1718DF]/40 backdrop-blur-xl">
+                  <div className="bg-[#0E1338] rounded-2xl shadow-2xl py-3 px-2 border border-[#1718DF]/40">
                     <div className="px-3 pb-2 pt-1 text-[10px] uppercase tracking-widest text-[#86EFAC] font-bold border-b border-white/10 flex items-center justify-between font-sans">
                       <span className="flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />

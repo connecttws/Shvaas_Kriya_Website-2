@@ -97,8 +97,16 @@ export const ThreeSingingBowl: React.FC<ThreeSingingBowlProps> = ({
       stencil: false,
       depth: true,
     });
+
+    // Detect software WebGL (e.g., WSL/VM SwiftShader/llvmpipe) to prevent frame stalls
+    const gl = renderer.getContext();
+    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    const rendererName = debugInfo ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) || '') : '';
+    const isSoftwareWebGL = /swiftshader|llvmpipe|software|mesa|microsoft basic render/i.test(rendererName);
+    const maxDpr = isSoftwareWebGL || window.innerWidth < 768 ? 1 : 1.25;
+
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
@@ -106,31 +114,24 @@ export const ThreeSingingBowl: React.FC<ThreeSingingBowlProps> = ({
 
     container.appendChild(renderer.domElement);
 
-    // 2. Studio Environment Reflection
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    const envTexture = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = envTexture;
-    pmremGenerator.dispose();
+    // 2. Studio Environment Reflection (skipped on software WebGL to avoid mount freeze)
+    let envTexture: THREE.Texture | null = null;
+    if (!isSoftwareWebGL) {
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      envTexture = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environment = envTexture;
+      pmremGenerator.dispose();
+    }
 
-    // 3. Studio Lighting Rig (Optimized 512x512 shadow resolution)
-    const keyLight = new THREE.DirectionalLight(0xfffaec, 2.5);
+    // 3. Lightweight Studio Lighting Rig (shadowMap disabled for zero shadow-pass overhead)
+    const keyLight = new THREE.DirectionalLight(0xfffaec, isSoftwareWebGL ? 3.2 : 2.5);
     keyLight.position.set(4, 7, 5);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 512;
-    keyLight.shadow.mapSize.height = 512;
-    keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 16;
-    keyLight.shadow.camera.left = -3;
-    keyLight.shadow.camera.right = 3;
-    keyLight.shadow.camera.top = 3;
-    keyLight.shadow.camera.bottom = -3;
-    keyLight.shadow.bias = -0.0006;
     scene.add(keyLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbe0f2, 1.3);
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbe0f2, isSoftwareWebGL ? 1.8 : 1.3);
     scene.add(hemiLight);
 
-    const rimLight = new THREE.DirectionalLight(0xd4af37, 1.1);
+    const rimLight = new THREE.DirectionalLight(0xd4af37, isSoftwareWebGL ? 1.6 : 1.1);
     rimLight.position.set(-5, 4, -4);
     scene.add(rimLight);
 
@@ -139,19 +140,19 @@ export const ThreeSingingBowl: React.FC<ThreeSingingBowlProps> = ({
     chakraLight.position.set(0, 1.2, 0);
     scene.add(chakraLight);
 
-    // 4. Procedural Hammered Texture (Fast 256x256 texture)
+    // 4. Procedural Hammered Texture (Lightweight 128x128 texture for fast mount)
     const createHammeredTexture = () => {
       const canvas = document.createElement('canvas');
-      canvas.width = 256;
-      canvas.height = 256;
+      canvas.width = 128;
+      canvas.height = 128;
       const ctx = canvas.getContext('2d')!;
       ctx.fillStyle = '#999999';
-      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillRect(0, 0, 128, 128);
 
-      for (let i = 0; i < 350; i++) {
-        const x = Math.random() * 256;
-        const y = Math.random() * 256;
-        const radius = 4 + Math.random() * 8;
+      for (let i = 0; i < 140; i++) {
+        const x = Math.random() * 128;
+        const y = Math.random() * 128;
+        const radius = 2 + Math.random() * 4;
         const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
         const shade = Math.floor(100 + Math.random() * 120);
         grad.addColorStop(0, `rgb(${shade + 40},${shade + 40},${shade + 40})`);
@@ -418,20 +419,49 @@ export const ThreeSingingBowl: React.FC<ThreeSingingBowlProps> = ({
     window.addEventListener('resize', handleResize, { passive: true });
 
     // =========================================================================
-    // NATIVE 60-FPS SMOOTH RENDER LOOP (Zero Jitter, Zero Layout Recalcs)
-    // Completely pauses (0% GPU/CPU) when scrolled out of view.
+    // ADAPTIVE RENDER LOOP (Zero THREE.Clock deprecation, 0% GPU when hidden/scrolling)
     // =========================================================================
-    const clock = new THREE.Clock();
+    let lastFrameTime = performance.now();
+    let lastRenderTime = 0;
+    let elapsed = 0;
+    let isPageScrolling = false;
+    let scrollResumeTimer: ReturnType<typeof setTimeout> | null = null;
 
-    const tick = () => {
-      if (!isVisibleRef.current) {
-        return; // Complete sleep when out of view
+    const handlePageScroll = () => {
+      isPageScrolling = true;
+      if (scrollResumeTimer) clearTimeout(scrollResumeTimer);
+      scrollResumeTimer = setTimeout(() => {
+        isPageScrolling = false;
+        lastFrameTime = performance.now();
+      }, 140);
+    };
+
+    window.addEventListener('scroll', handlePageScroll, { passive: true });
+
+    const tick = (now: number) => {
+      if (!isVisibleRef.current || document.hidden) {
+        return; // Complete sleep when out of view or tab hidden
       }
 
       requestFrameRef.current = requestAnimationFrame(tick);
 
-      const delta = Math.min(clock.getDelta(), 0.05);
-      const elapsed = clock.getElapsedTime();
+      // Yield GPU/compositor bandwidth to browser during active page scroll
+      if (isPageScrolling) {
+        lastFrameTime = now;
+        return;
+      }
+
+      // Full 60fps during active strike/waves; calm ~30fps when gently idling (or 24fps on software WebGL)
+      const isAnimatingStrike = strikeAnimationProgress > 0 || isWaveActive;
+      const minInterval = isAnimatingStrike ? 16 : isSoftwareWebGL ? 42 : 33;
+      if (now - lastRenderTime < minInterval) {
+        return;
+      }
+      lastRenderTime = now;
+
+      const delta = Math.min((now - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = now;
+      elapsed += delta;
 
       // Camera dampening
       camera.position.x = THREE.MathUtils.damp(camera.position.x, targetCameraX, 3.5, delta);
@@ -495,17 +525,31 @@ export const ThreeSingingBowl: React.FC<ThreeSingingBowlProps> = ({
       renderer.render(scene, camera);
     };
 
-    // IntersectionObserver to freeze WebGL when out of view
+    // IntersectionObserver + visibilitychange to freeze WebGL when out of view
+    const startLoop = () => {
+      lastFrameTime = performance.now();
+      cancelAnimationFrame(requestFrameRef.current);
+      requestFrameRef.current = requestAnimationFrame(tick);
+    };
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden && isVisibleRef.current) {
+        startLoop();
+      } else {
+        cancelAnimationFrame(requestFrameRef.current);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     const observer = new IntersectionObserver(
       (entries) => {
         const [entry] = entries;
         const isIntersecting = entry.isIntersecting;
         isVisibleRef.current = isIntersecting;
 
-        if (isIntersecting) {
-          clock.start();
-          cancelAnimationFrame(requestFrameRef.current);
-          requestFrameRef.current = requestAnimationFrame(tick);
+        if (isIntersecting && !document.hidden) {
+          startLoop();
         } else {
           cancelAnimationFrame(requestFrameRef.current);
         }
@@ -517,11 +561,14 @@ export const ThreeSingingBowl: React.FC<ThreeSingingBowlProps> = ({
 
     return () => {
       observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('scroll', handlePageScroll);
+      if (scrollResumeTimer) clearTimeout(scrollResumeTimer);
       window.removeEventListener('resize', handleResize);
       container.removeEventListener('mousemove', handlePointerMove);
       cancelAnimationFrame(requestFrameRef.current);
 
-      envTexture.dispose();
+      envTexture?.dispose();
       bowlGeometry.dispose();
       bowlMaterial.dispose();
       hammeredTexture.dispose();

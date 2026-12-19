@@ -163,8 +163,18 @@ export default function Home() {
         {/* ===================== ETHOS: A MOMENT TO BREATHE (Client Exact Copy) ===================== */}
         <RevealOnScroll>
           <section className="py-14 sm:py-16 relative bg-gradient-to-b from-white via-[#f7fcf9] to-white border-y border-[#e2edf6] text-center overflow-hidden">
-            <div className="absolute top-0 left-1/3 w-96 h-96 rounded-full bg-[#22C55E]/10 pointer-events-none blur-3xl" />
-            <div className="absolute bottom-0 right-1/3 w-96 h-96 rounded-full bg-[#1718DF]/10 pointer-events-none blur-3xl" />
+            <div
+              className="absolute top-0 left-1/3 w-96 h-96 rounded-full pointer-events-none"
+              style={{
+                background: 'radial-gradient(circle, rgba(34, 197, 94, 0.14) 0%, transparent 70%)',
+              }}
+            />
+            <div
+              className="absolute bottom-0 right-1/3 w-96 h-96 rounded-full pointer-events-none"
+              style={{
+                background: 'radial-gradient(circle, rgba(23, 24, 223, 0.12) 0%, transparent 70%)',
+              }}
+            />
 
             <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#86EFAC] text-[#16A34A] text-xs uppercase tracking-[0.2em] mb-3.5 font-bold shadow-sm font-sans">
@@ -272,9 +282,19 @@ export default function Home() {
         {/* ===================== HEALING IN RISHIKESH & PUNE ===================== */}
         <RevealOnScroll>
           <section id="healing" className="py-20 sm:py-24 relative bg-gradient-to-b from-[#f1f6fb] via-[#f7fcf8] to-white border-t border-[#e2eaf2] overflow-hidden scroll-mt-20">
-            {/* Ambient Dual-Tone Blue & Baby Green Glows */}
-            <div className="absolute top-0 left-1/4 w-80 h-80 rounded-full bg-[#22C55E]/10 pointer-events-none blur-3xl" />
-            <div className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-[#1718DF]/10 pointer-events-none blur-3xl" />
+            {/* Ambient Dual-Tone Blue & Baby Green Glows (zero CSS blur pass) */}
+            <div
+              className="absolute top-0 left-1/4 w-80 h-80 rounded-full pointer-events-none"
+              style={{
+                background: 'radial-gradient(circle, rgba(34, 197, 94, 0.14) 0%, transparent 70%)',
+              }}
+            />
+            <div
+              className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full pointer-events-none"
+              style={{
+                background: 'radial-gradient(circle, rgba(23, 24, 223, 0.12) 0%, transparent 70%)',
+              }}
+            />
 
             <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#86EFAC] text-[#16A34A] text-xs uppercase tracking-[0.2em] mb-4 font-bold shadow-sm font-sans">
