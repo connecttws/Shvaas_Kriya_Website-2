@@ -1,51 +1,94 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Heart, ChevronLeft, ChevronRight, ExternalLink, Play } from 'lucide-react';
+import {
+  Heart,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Play,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 
-interface InstagramVideoTestimonial {
+interface ReelCardData {
   id: string;
+  shortcode: string;
   shareUrl: string;
-  embedUrl: string;
+  reelUrl: string;
   label: string;
+  playUrl: string | null;
+  thumbnailUrl: string | null;
+  username: string;
+  caption: string;
 }
 
-const INSTAGRAM_VIDEOS: InstagramVideoTestimonial[] = [
+const INITIAL_REELS: ReelCardData[] = [
   {
     id: 'GF-a2YMwC',
+    shortcode: 'DgKgBhvTud9',
     shareUrl: 'https://www.instagram.com/share/GF-a2YMwC',
-    embedUrl: 'https://www.instagram.com/reel/DgKgBhvTud9/embed/',
+    reelUrl: 'https://www.instagram.com/reel/DgKgBhvTud9/',
     label: 'Seeker Experience 01',
+    playUrl: '/api/instagram-video?id=DgKgBhvTud9',
+    thumbnailUrl: null,
+    username: 'shvaas_kriya',
+    caption: 'Real experiences, heartfelt words, and serene moments at Shvaas Kriya Healing.',
   },
   {
     id: 'GtDsudUQ6',
+    shortcode: 'Ddfz2jLsAj_',
     shareUrl: 'https://www.instagram.com/share/GtDsudUQ6',
-    embedUrl: 'https://www.instagram.com/reel/Ddfz2jLsAj_/embed/',
+    reelUrl: 'https://www.instagram.com/reel/Ddfz2jLsAj_/',
     label: 'Seeker Experience 02',
+    playUrl: '/api/instagram-video?id=Ddfz2jLsAj_',
+    thumbnailUrl: null,
+    username: 'shvaas_kriya',
+    caption: 'Authentic reflections shared by seekers through breathwork and sound healing.',
   },
   {
     id: 'JZwvIdcvg',
+    shortcode: 'DcdM08SgBfi',
     shareUrl: 'https://www.instagram.com/share/JZwvIdcvg',
-    embedUrl: 'https://www.instagram.com/reel/DcdM08SgBfi/embed/',
+    reelUrl: 'https://www.instagram.com/reel/DcdM08SgBfi/',
     label: 'Seeker Experience 03',
+    playUrl: '/api/instagram-video?id=DcdM08SgBfi',
+    thumbnailUrl: null,
+    username: 'shvaas_kriya',
+    caption: 'Deep calm, emotional release, and presence shared in our sanctuary.',
   },
   {
     id: 'HXx-B_mF8',
+    shortcode: 'DbU-RTPDpT3',
     shareUrl: 'https://www.instagram.com/share/HXx-B_mF8',
-    embedUrl: 'https://www.instagram.com/reel/DbU-RTPDpT3/embed/',
+    reelUrl: 'https://www.instagram.com/reel/DbU-RTPDpT3/',
     label: 'Seeker Experience 04',
+    playUrl: '/api/instagram-video?id=DbU-RTPDpT3',
+    thumbnailUrl: null,
+    username: 'shvaas_kriya',
+    caption: 'Transformative sound healing sessions experienced in Rishikesh, Pune & Online.',
   },
   {
     id: 'FdXc0P1si',
+    shortcode: 'Daxg01jT7Db',
     shareUrl: 'https://www.instagram.com/share/FdXc0P1si',
-    embedUrl: 'https://www.instagram.com/reel/Daxg01jT7Db/embed/',
+    reelUrl: 'https://www.instagram.com/reel/Daxg01jT7Db/',
     label: 'Seeker Experience 05',
+    playUrl: '/api/instagram-video?id=Daxg01jT7Db',
+    thumbnailUrl: null,
+    username: 'shvaas_kriya',
+    caption: 'Voices of inner stillness and reconnection from our healing community.',
   },
   {
     id: 'DtkQCnxxg',
+    shortcode: 'DaVH16kM8uJ',
     shareUrl: 'https://www.instagram.com/share/DtkQCnxxg',
-    embedUrl: 'https://www.instagram.com/reel/DaVH16kM8uJ/embed/',
+    reelUrl: 'https://www.instagram.com/reel/DaVH16kM8uJ/',
     label: 'Seeker Experience 06',
+    playUrl: '/api/instagram-video?id=DaVH16kM8uJ',
+    thumbnailUrl: null,
+    username: 'shvaas_kriya',
+    caption: 'Mindful journeys through breath, sound bowls, and deep meditative rest.',
   },
 ];
 
@@ -66,51 +109,231 @@ const InstagramGlyph: React.FC<{ className?: string }> = ({ className = 'w-4 h-4
   </svg>
 );
 
-export const ReviewsSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [sectionActive, setSectionActive] = useState(false);
-  const [loadedIndices, setLoadedIndices] = useState<number[]>([0, 1, 2]);
+interface ReelVideoCardProps {
+  reel: ReelCardData;
+  isPlaying: boolean;
+  isMuted: boolean;
+  onPlayStart: () => void;
+  onStop: () => void;
+  onToggleMute: () => void;
+}
+
+const ReelVideoCard: React.FC<ReelVideoCardProps> = ({
+  reel,
+  isPlaying,
+  isMuted,
+  onPlayStart,
+  onStop,
+  onToggleMute,
+}) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [hasVideoError, setHasVideoError] = useState(false);
+
+  // Pause this card if another card starts playing or user slides away
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (!isPlaying && !vid.paused) {
+      vid.pause();
+    }
+  }, [isPlaying]);
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setSectionActive(true);
-      return;
+    const vid = videoRef.current;
+    if (vid) {
+      vid.muted = isMuted;
     }
+  }, [isMuted]);
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setSectionActive(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '250px 0px' }
-    );
+  const handlePlayClick = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const ensureSlidesLoaded = (baseIndex: number) => {
-    const visibleWindow = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
-    setLoadedIndices((prev) => {
-      const next = new Set(prev);
-      for (let offset = 0; offset <= visibleWindow; offset++) {
-        const idx = Math.min(INSTAGRAM_VIDEOS.length - 1, baseIndex + offset);
-        next.add(idx);
-      }
-      return next.size === prev.length ? prev : Array.from(next);
-    });
+    onPlayStart();
+    vid.muted = isMuted;
+    const playPromise = vid.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Fallback to muted playback if browser blocks unmuted autoplay
+        vid.muted = true;
+        vid.play().catch(() => {});
+      });
+    }
   };
+
+  const canPlayNativeVideo = Boolean(reel.playUrl) && !hasVideoError;
+
+  return (
+    <article className="w-full rounded-2xl sm:rounded-3xl bg-white border border-[#CCD6F7]/90 hover:border-[#22C55E]/70 transition-all duration-300 relative flex flex-col shadow-md hover:shadow-xl overflow-hidden">
+      {/* Top Shvaas Accent Line */}
+      <div className="h-1 w-full bg-gradient-to-r from-[#1718DF] via-[#22C55E] to-[#1718DF] shrink-0" />
+
+      {/* Compact Native Card Header */}
+      <div className="px-3.5 py-2.5 bg-white border-b border-[#edf2f7] flex items-center justify-between gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <img
+            src="/images/shvaas-logo.png"
+            alt={reel.username}
+            className="w-7 h-7 rounded-full object-cover border border-[#CCD6F7] bg-[#1718DF] shrink-0"
+          />
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#0E1338] truncate font-sans">
+              @{reel.username}
+            </div>
+            <div className="text-[10px] text-[#64748b] font-medium truncate font-sans">
+              {reel.label}
+            </div>
+          </div>
+        </div>
+
+        <a
+          href={reel.shareUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1718DF] hover:bg-[#2e30f0] text-white text-[11px] font-bold transition-colors shrink-0 shadow-sm"
+        >
+          <InstagramGlyph className="w-3 h-3" />
+          <span>Instagram</span>
+        </a>
+      </div>
+
+      {/* Compact Full-Width Video Stage (Original Desktop Size, Zero Tint on Thumbnail) */}
+      <div className="relative w-full h-[420px] sm:h-[440px] bg-black overflow-hidden">
+        {canPlayNativeVideo ? (
+          <>
+            <video
+              ref={videoRef}
+              src={reel.playUrl!}
+              poster={reel.thumbnailUrl || undefined}
+              playsInline
+              controls={isPlaying}
+              preload="none"
+              onPlay={onPlayStart}
+              onPause={() => {
+                if (isPlaying) onStop();
+              }}
+              onEnded={onStop}
+              onError={() => setHasVideoError(true)}
+              className="w-full h-full object-contain bg-black"
+            />
+
+            {/* Unaltered Natural Thumbnail Play Overlay (Zero Color Change) */}
+            {!isPlaying && (
+              <button
+                type="button"
+                onClick={handlePlayClick}
+                aria-label={`Play ${reel.label}`}
+                className="absolute inset-0 z-10 flex items-center justify-center bg-transparent cursor-pointer group"
+              >
+                <span className="w-16 h-16 rounded-full bg-white/95 text-[#1718DF] border border-[#CCD6F7] shadow-2xl flex items-center justify-center transition-transform duration-200 group-hover:scale-110 active:scale-95">
+                  <Play className="w-7 h-7 fill-current ml-0.5" />
+                </span>
+              </button>
+            )}
+
+            {/* Audio Toggle while Playing */}
+            {isPlaying && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleMute();
+                }}
+                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/25 flex items-center justify-center transition"
+              >
+                {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              </button>
+            )}
+          </>
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center text-center relative bg-black">
+            {reel.thumbnailUrl && (
+              <img
+                src={reel.thumbnailUrl}
+                alt={reel.label}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
+              />
+            )}
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setHasVideoError(false);
+                }}
+                className="px-4 py-2 rounded-full bg-white text-[#1718DF] font-bold text-xs shadow-lg border border-[#CCD6F7] hover:scale-105 transition-transform"
+              >
+                Tap to Retry Video
+              </button>
+              <a
+                href={reel.shareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold text-white/90 bg-black/60 px-3.5 py-1.5 rounded-full border border-white/25 inline-flex items-center gap-1.5 hover:bg-black/80"
+              >
+                <span>Open on Instagram</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Compact Card Footer */}
+      <div className="px-3.5 py-2.5 bg-white border-t border-[#edf2f7] flex items-center justify-between gap-2 font-sans shrink-0">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#16A34A] truncate">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] shrink-0" />
+          <span className="truncate">{reel.label}</span>
+        </span>
+        <a
+          href={reel.shareUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1718DF] hover:underline shrink-0"
+        >
+          <span>Watch on IG</span>
+          <ExternalLink className="w-3 h-3" />
+        </a>
+      </div>
+    </article>
+  );
+};
+
+export const ReviewsSection: React.FC = () => {
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const [reels, setReels] = useState<ReelCardData[]>(INITIAL_REELS);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const [isMuted, setIsMuted] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/instagram-reels')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.reels && Array.isArray(data.reels)) {
+          setReels((prev) =>
+            data.reels.map((item: ReelCardData, idx: number) => ({
+              ...prev[idx],
+              ...item,
+              playUrl: item.playUrl || prev[idx]?.playUrl || `/api/instagram-video?id=${item.shortcode}`,
+            }))
+          );
+        }
+      })
+      .catch(() => {
+        // Keep graceful fallback cards
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const scrollToSlide = (targetIdx: number) => {
     const container = sliderRef.current;
     if (!container) return;
-    const bounded = Math.max(0, Math.min(INSTAGRAM_VIDEOS.length - 1, targetIdx));
-    ensureSlidesLoaded(bounded);
+    const bounded = Math.max(0, Math.min(reels.length - 1, targetIdx));
     const cardEl = container.children[bounded] as HTMLElement | undefined;
     if (cardEl) {
       const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
@@ -119,30 +342,38 @@ export const ReviewsSection: React.FC = () => {
         behavior: 'smooth',
       });
       setActiveIndex(bounded);
+      setPlayingId(null);
     }
   };
 
   const handleSlide = (direction: 'prev' | 'next') => {
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+    if (isMobile) {
+      const nextIdx =
+        direction === 'prev'
+          ? (activeIndex <= 0 ? reels.length - 1 : activeIndex - 1)
+          : (activeIndex >= reels.length - 1 ? 0 : activeIndex + 1);
+      scrollToSlide(nextIdx);
+      return;
+    }
+
     const container = sliderRef.current;
     if (!container) return;
-
     const firstCard = container.children[0] as HTMLElement | undefined;
-    const cardStep = firstCard ? firstCard.offsetWidth + 20 : 340;
+    const cardStep = firstCard ? firstCard.offsetWidth + 20 : 360;
     const maxScroll = container.scrollWidth - container.clientWidth;
 
+    setPlayingId(null);
     if (direction === 'prev') {
       if (container.scrollLeft <= 12) {
-        ensureSlidesLoaded(Math.max(0, INSTAGRAM_VIDEOS.length - 3));
         container.scrollTo({ left: maxScroll, behavior: 'smooth' });
       } else {
         container.scrollBy({ left: -cardStep, behavior: 'smooth' });
       }
     } else {
       if (container.scrollLeft >= maxScroll - 12) {
-        ensureSlidesLoaded(0);
         container.scrollTo({ left: 0, behavior: 'smooth' });
       } else {
-        ensureSlidesLoaded(activeIndex + 1);
         container.scrollBy({ left: cardStep, behavior: 'smooth' });
       }
     }
@@ -154,18 +385,18 @@ export const ReviewsSection: React.FC = () => {
     const firstCard = container.children[0] as HTMLElement | undefined;
     if (!firstCard || firstCard.offsetWidth === 0) return;
 
-    const approxIndex = Math.round(container.scrollLeft / (firstCard.offsetWidth + 20));
-    const bounded = Math.max(0, Math.min(INSTAGRAM_VIDEOS.length - 1, approxIndex));
+    const gapPx = window.innerWidth < 640 ? 16 : 20;
+    const approxIndex = Math.round(container.scrollLeft / (firstCard.offsetWidth + gapPx));
+    const bounded = Math.max(0, Math.min(reels.length - 1, approxIndex));
     if (bounded !== activeIndex) {
       setActiveIndex(bounded);
-      ensureSlidesLoaded(bounded);
     }
   };
 
   return (
-    <section ref={sectionRef} id="reviews" className="py-20 sm:py-24 bg-[#f4f8fc] relative overflow-hidden">
+    <section id="reviews" className="py-16 sm:py-24 bg-[#f4f8fc] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#86EFAC] text-[#16A34A] text-xs uppercase tracking-[0.2em] mb-4 font-bold shadow-sm font-sans">
             <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
             <Heart className="w-3.5 h-3.5 text-[#16A34A]" />
@@ -200,77 +431,27 @@ export const ReviewsSection: React.FC = () => {
             <ChevronRight className="w-5 h-5" />
           </button>
 
-          {/* Horizontal Snap Slider */}
+          {/* Native Touch-Slideable Snap Slider on Mobile + 3-Card Grid Window on Desktop */}
           <div
             ref={sliderRef}
             onScroll={handleScrollSync}
-            className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
-            {INSTAGRAM_VIDEOS.map((video, idx) => {
-              const shouldMountEmbed = sectionActive && loadedIndices.includes(idx);
-
-              return (
-                <article
-                  key={video.id}
-                  className="w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.5px)] shrink-0 snap-center sm:snap-start rounded-2xl sm:rounded-3xl bg-white border border-[#CCD6F7]/80 hover:border-[#22C55E]/60 transition-all duration-300 relative flex flex-col shadow-md hover:shadow-xl overflow-hidden"
-                >
-                  {/* Top Dual Accent Bar */}
-                  <div className="h-1 w-full bg-gradient-to-r from-[#1718DF] via-[#22C55E] to-[#1718DF]" />
-
-                  {/* Embedded Instagram Video Frame (Viewport-Gated Lazy Load) */}
-                  <div className="relative w-full h-[460px] sm:h-[490px] bg-[#f8fafd] overflow-hidden flex items-center justify-center">
-                    {shouldMountEmbed ? (
-                      <iframe
-                        src={video.embedUrl}
-                        title={video.label}
-                        loading="lazy"
-                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                        allowFullScreen
-                        className="w-full h-full border-0"
-                      />
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSectionActive(true);
-                          setLoadedIndices((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
-                        }}
-                        className="flex flex-col items-center justify-center gap-3 text-center p-6 group"
-                      >
-                        <span className="w-14 h-14 rounded-full bg-[#EEF0FF] border border-[#CCD6F7] text-[#1718DF] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                          <Play className="w-6 h-6 fill-current ml-0.5" />
-                        </span>
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#0E1338]">
-                          Load {video.label}
-                        </span>
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Card Footer Bar */}
-                  <div className="px-4 py-3 border-t border-[#edf2f7] bg-white flex items-center justify-between gap-2 font-sans">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="w-7 h-7 rounded-full bg-[#EEF0FF] border border-[#CCD6F7] text-[#1718DF] flex items-center justify-center shrink-0">
-                        <InstagramGlyph className="w-3.5 h-3.5" />
-                      </span>
-                      <span className="text-xs font-bold text-[#0E1338] truncate">
-                        {video.label}
-                      </span>
-                    </div>
-
-                    <a
-                      href={video.shareUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#f1f6fb] hover:bg-[#1718DF] text-[#1718DF] hover:text-white border border-[#CCD6F7] text-[11px] font-bold transition-colors shrink-0"
-                    >
-                      <span>Instagram</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
+            {reels.map((reel) => (
+              <div
+                key={reel.id}
+                className="w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.5px)] shrink-0 snap-center sm:snap-start"
+              >
+                <ReelVideoCard
+                  reel={reel}
+                  isPlaying={playingId === reel.id}
+                  isMuted={isMuted}
+                  onPlayStart={() => setPlayingId(reel.id)}
+                  onStop={() => setPlayingId((prev) => (prev === reel.id ? null : prev))}
+                  onToggleMute={() => setIsMuted((prev) => !prev)}
+                />
+              </div>
+            ))}
           </div>
 
           {/* Mobile & Desktop Bottom Slide Arrow Controls + Dots */}
@@ -285,12 +466,12 @@ export const ReviewsSection: React.FC = () => {
             </button>
 
             <div className="flex items-center gap-1.5 sm:gap-2">
-              {INSTAGRAM_VIDEOS.map((video, idx) => (
+              {reels.map((reel, idx) => (
                 <button
-                  key={video.id}
+                  key={reel.id}
                   type="button"
                   onClick={() => scrollToSlide(idx)}
-                  aria-label={`View ${video.label}`}
+                  aria-label={`View ${reel.label}`}
                   className={`h-2 rounded-full transition-all duration-300 ${
                     activeIndex === idx
                       ? 'w-7 bg-[#1718DF]'
